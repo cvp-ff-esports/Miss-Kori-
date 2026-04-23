@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Midnight Echoes | I Miss You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* ================= COLOR PALETTE & VARIABLES ================= */
+        :root {
+            --moonlight: #e2e8f0;       /* Soft silvery white */
+            --navy-deep: #0f172a;       /* Dark midnight blue */
+            --navy-light: #1e293b;      /* Slightly lighter blue for cards */
+            --cyan-glow: #38bdf8;       /* Subtle cyan glow for magic elements */
+            --glass-bg: rgba(255, 255, 255, 0.04); 
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-muted: #94a3b8;
+        }
+
+        /* ================= GLOBAL RESETS ================= */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            outline: none; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        body {
+            background: radial-gradient(circle at top right, var(--navy-light) 0%, var(--navy-deep) 100%);
+            font-family: 'Hind Siliguri', sans-serif; 
+            color: var(--moonlight);
+            min-height: 100vh; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* ================= DASHBOARD (ADMIN PANEL) ================= */
+        #dashboard {
+            background: rgba(15, 23, 42, 0.85); 
+            backdrop-filter: blur(25px); 
+            border: 1px solid var(--glass-border);
+            width: 90%; 
+            max-width: 500px; 
+            padding: 35px; 
+            border-radius: 20px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            z-index: 1000; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            position: relative;
+        }
+
+        #dashboard::-webkit-scrollbar { width: 6px; }
+        #dashboard::-webkit-scrollbar-thumb { background: var(--cyan-glow); border-radius: 10px; }
+
+        h1 { 
+            font-family: 'Playfair Display', serif; 
+            color: var(--moonlight); 
+            text-align: center; 
+            margin-bottom: 25px; 
+            font-weight: 500; 
+            font-size: 26px; 
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+
+        .input-group { margin-bottom: 15px; }
+
+        label { 
+            display: block; 
+            font-size: 13px; 
+            color: var(--text-muted); 
+            margin-bottom: 6px; 
+            font-weight: 500; 
+        }
+
+        input, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            border-radius: 12px; 
+            background: rgba(0,0,0,0.3); 
+            border: 1px solid var(--glass-border); 
+            color: #fff; 
+            font-family: inherit; 
+            font-size: 14px; 
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus { 
+            border-color: var(--cyan-glow); 
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.2); 
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #0ea5e9, #38bdf8); 
+            color: #0f172a; 
+            padding: 16px; 
+            width: 100%; 
+            border: none; 
+            border-radius: 30px;
+            font-size: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            margin-top: 15px; 
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-premium:active { transform: scale(0.97); }
+
+        .res-box { 
+            display: none; 
+            margin-top: 20px; 
+            background: rgba(0,0,0,0.4); 
+            padding: 15px; 
+            border-radius: 15px; 
+            text-align: center; 
+            border: 1px dashed var(--cyan-glow);
+        }
+
+        /* ================= THE EXPERIENCE LAYERS ================= */
+        #experience { 
+            display: none; 
+            width: 100%; 
+            height: 100vh; 
+            position: relative; 
+        }
+        
+        .layer {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            opacity: 0; 
+            pointer-events: none; 
+            transition: opacity 1s ease, transform 1s ease; 
+            transform: translateY(15px); 
+            text-align: center; 
+            padding: 25px;
+        }
+
+        .layer.active { 
+            opacity: 1; 
+            pointer-events: all; 
+            transform: translateY(0); 
+        }
+
+        .layer.blackout-bg { 
+            background: #020617 !important; /* Absolute dark for climax */
+            z-index: 500; 
+        } 
+
+        h2 { 
+            font-family: 'Playfair Display', serif; 
+            color: var(--moonlight); 
+            font-size: 28px; 
+            margin-bottom: 15px; 
+            font-weight: 500; 
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        p { 
+            font-size: 17px; 
+            line-height: 1.8; 
+            color: var(--text-muted); 
+            margin-bottom: 30px; 
+        }
+
+        .action-btn {
+            background: transparent; 
+            color: var(--cyan-glow); 
+            border: 1px solid var(--cyan-glow); 
+            padding: 12px 35px; 
+            border-radius: 30px; 
+            font-size: 15px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.4s;
+            letter-spacing: 1px;
+        }
+
+        .action-btn:hover { 
+            background: var(--cyan-glow); 
+            color: var(--navy-deep); 
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* LAYER 1: The Silent Touch (1 Sec Tap) */
+        .moon-orb {
+            width: 80px; 
+            height: 80px; 
+            border-radius: 50%; 
+            background: #e2e8f0; 
+            box-shadow: 0 0 30px #e2e8f0, 0 0 60px #e2e8f0, inset 0 0 20px #fff;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            cursor: pointer; 
+            position: relative; 
+            margin-bottom: 35px; 
+            transition: transform 0.3s;
+            animation: moonPulse 3s infinite alternate;
+        }
+
+        @keyframes moonPulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 20px #e2e8f0; }
+            100% { transform: scale(1.05); box-shadow: 0 0 40px #e2e8f0, 0 0 80px #e2e8f0; }
+        }
+
+        .moon-orb:active {
+            transform: scale(0.85) !important;
+        }
+
+        /* LAYER 2: The Foggy Window (Canvas Wipe) */
+        .fog-container {
+            width: 280px;
+            height: 380px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            margin-bottom: 25px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .fog-images {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+        }
+        
+        .fog-images img {
+            width: 50%; /* Split screen for both photos */
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #fogCanvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 10;
+            cursor: pointer;
+            touch-action: none; /* Prevent scrolling while wiping */
+        }
+
+        .wipe-hint {
+            font-size: 14px;
+            color: var(--cyan-glow);
+            animation: pulseHint 1.5s infinite;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* LAYER 3: Respectful Distance Initials */
+        .distance-initials {
+            font-family: 'Playfair Display', serif;
+            font-size: 60px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+        
+        .sparkle-icon {
+            font-size: 30px;
+            color: var(--cyan-glow);
+            animation: sparkleSpin 4s linear infinite;
+        }
+
+        @keyframes sparkleSpin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* LAYER 4: The 3 Memories/Reasons */
+        .glass-box {
+            background: rgba(30, 41, 59, 0.4); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255,255,255,0.05); 
+            padding: 22px; 
+            border-radius: 16px; 
+            margin-bottom: 12px; 
+            width: 100%; 
+            max-width: 320px;
+            cursor: pointer; 
+            transition: 0.5s; 
+            overflow: hidden; 
+            height: 70px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .glass-box.revealed { 
+            height: auto; 
+            min-height: 120px; 
+            background: rgba(56, 189, 248, 0.05); 
+            border-color: rgba(56, 189, 248, 0.3); 
+        }
+
+        .box-title { 
+            font-weight: 500; 
+            color: var(--moonlight); 
+            font-size: 16px; 
+            letter-spacing: 1px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .box-text { 
+            display: none; 
+            margin-top: 10px; 
+            font-size: 15px; 
+            color: #fff; 
+            line-height: 1.6;
+        }
+
+        .glass-box.revealed .box-title { display: none; }
+        .glass-box.revealed .box-text { display: block; animation: fadeIn 0.8s; }
+
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+        /* LAYER 5 & 6: Unsent Messages & Live Typing Illusion */
+        .chat-container {
+            width: 100%; max-width: 340px;
+            display: flex; flex-direction: column; gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .chat-bubble {
+            background: var(--navy-light);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 20px;
+            border-radius: 20px 20px 20px 5px;
+            color: #fff;
+            font-size: 15px;
+            text-align: left;
+            align-self: flex-start;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.5s ease;
+        }
+
+        .chat-bubble.sent {
+            background: linear-gradient(to right, #0284c7, #0ea5e9);
+            border-radius: 20px 20px 5px 20px;
+            align-self: flex-end;
+            border: none;
+        }
+
+        .chat-bubble.show {
+            opacity: 1; transform: translateY(0);
+        }
+
+        .typing-indicator {
+            display: flex; gap: 5px; align-items: center;
+            padding: 10px 15px; background: rgba(255,255,255,0.05);
+            border-radius: 20px; width: fit-content;
+            margin-top: 10px; font-style: italic; color: var(--text-muted); font-size: 13px;
+        }
+
+        .dot { width: 6px; height: 6px; background: var(--text-muted); border-radius: 50%; animation: blink 1.4s infinite; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink { 0%, 100% {opacity: 0.2;} 50% {opacity: 1;} }
+
+        .illusion-text {
+            font-size: 22px; font-family: 'Playfair Display', serif; font-style: italic;
+            color: var(--cyan-glow); min-height: 80px; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* LAYER 7: Moonlight Letter */
+        .letter-board {
+            background: rgba(15, 23, 42, 0.6); 
+            backdrop-filter: blur(20px); 
+            border: 1px solid rgba(56, 189, 248, 0.2); 
+            width: 100%; 
+            max-width: 360px; 
+            padding: 40px 30px; 
+            border-radius: 20px; 
+            min-height: 250px; 
+            text-align: left;
+            position: relative;
+        }
+
+        .quote-mark {
+            font-size: 40px; color: rgba(56, 189, 248, 0.3); position: absolute; top: 10px; left: 20px; font-family: serif;
+        }
+
+        #mainTypingOutput { 
+            font-size: 18px; color: var(--moonlight); line-height: 1.8; position: relative; z-index: 2;
+        }
+
+        /* LAYER 8: The Dandelion Wish */
+        .dandelion {
+            font-size: 90px; cursor: pointer; transition: 0.3s; margin-bottom: 20px; filter: grayscale(0.5);
+        }
+        .dandelion:active { transform: scale(0.9); }
+        
+        .dand-seed {
+            position: absolute; font-size: 15px; color: #fff; opacity: 0.8; pointer-events: none; z-index: 100;
+            animation: floatAway linear forwards;
+        }
+        @keyframes floatAway {
+            to { transform: translate(calc(100vw * var(--dirX)), calc(-100vh * var(--dirY))) rotate(360deg); opacity: 0; }
+        }
+
+        /* LAYER 9: Secret Vault Climax */
+        .vault-lock {
+            font-size: 60px; cursor: pointer; user-select: none;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.4));
+            transition: 0.3s; margin-bottom: 20px;
+        }
+        .vault-lock.cracked { animation: crackOpen 0.6s ease-out forwards; }
+        
+        @keyframes crackOpen {
+            0% { transform: scale(1) rotate(0); opacity: 1; }
+            40% { transform: scale(1.3) rotate(-10deg); filter: drop-shadow(0 0 30px var(--cyan-glow)); }
+            100% { transform: scale(0) rotate(20deg); opacity: 0; }
+        }
+
+        .secret-note-container {
+            display: none; width: 100%; max-width: 360px; min-height: 200px; position: relative; padding: 20px;
+        }
+
+        #ultimateSecretText {
+            font-size: 20px; font-family: 'Hind Siliguri', sans-serif; font-style: italic; color: white;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            text-align: center; line-height: 1.8; opacity: 0; transition: opacity 1.5s;
+        }
+        #ultimateSecretText.visible { opacity: 1; }
+
+        #dustCanvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; display: none; z-index: 10;
+        }
+
+        /* LAYER 10: Crystal Glass Final Card */
+        .glass-master-card-container {
+            position: relative; padding: 12px; border-radius: 25px;
+            background: rgba(56, 189, 248, 0.03); 
+        }
+
+        .master-card {
+            background: rgba(15, 23, 42, 0.5); 
+            backdrop-filter: blur(30px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            padding: 45px 30px; 
+            border-radius: 20px; 
+            width: 100%; 
+            max-width: 350px; 
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), inset 0 0 25px rgba(255, 255, 255, 0.05); 
+            position: relative; 
+            z-index: 1;
+        }
+
+        .final-avatars { display: flex; justify-content: center; margin-bottom: 25px; }
+        .final-avatars img {
+            width: 80px; height: 80px; border-radius: 50%; object-fit: cover;
+            border: 3px solid rgba(255,255,255,0.2); 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .final-avatars img:first-child { transform: translateX(15px); z-index: 2; }
+        .final-avatars img:last-child { z-index: 1; filter: brightness(0.9); } /* Subtle contrast */
+        
+        .master-card h2 { 
+            font-size: 24px; margin-bottom: 12px; letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+        
+        .divider { width: 40px; height: 2px; background: var(--cyan-glow); margin: 0 auto 15px; border-radius: 2px; opacity: 0.6; }
+        
+        .master-card p.card-msg { 
+            font-size: 15px; font-style: italic; margin-bottom: 20px; color: #cbd5e1;
+        }
+        
+        .sender-sign { 
+            font-size: 13px; font-weight: bold; color: var(--cyan-glow); letter-spacing: 2px; text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="dashboard">
+        <h1>Echoes of Midnight 🌙</h1>
+        
+        <div class="input-group">
+            <label>আপনার নাম:</label>
+            <input type="text" id="inSender" value="Sakif">
+        </div>
+        
+        <div class="input-group">
+            <label>তার নাম (যাকে মিস করেন):</label>
+            <input type="text" id="inReceiver" value="Sumaiya">
+        </div>
+        
+        <div class="input-group">
+            <label>ছবি ১ (আপনার URL):</label>
+            <input type="text" id="inImg1" placeholder="Paste image link...">
+        </div>
+        
+        <div class="input-group">
+            <label>ছবি ২ (তার URL):</label>
+            <input type="text" id="inImg2" placeholder="Paste image link...">
+        </div>
+        
+        <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 15px;">
+            <label style="color:var(--cyan-glow);">৩টি কথা (যা মিস করেন):</label>
+            <input type="text" id="inR1" value="আপনার ওই অদ্ভুত লজিকগুলো..." style="margin-bottom:8px;">
+            <input type="text" id="inR2" value="হঠাৎ করে একটু শাসন করা..." style="margin-bottom:8px;">
+            <input type="text" id="inR3" value="আপনার সাথে কথা বললে যে শান্তিটা পাই...">
+        </div>
+
+        <div class="input-group">
+            <label>মেইন মেসেজ (চিঠির মতো টাইপ হবে):</label>
+            <textarea id="inMsgMain" rows="3">জানেন? আপনার সাথে কথা না বলে থাকাটা বড্ড কষ্টের। দূরত্ব হয়তো আছে, কিন্তু আপনি সব সময় চিন্তায় থাকেন। নিজের খেয়াল রাখবেন।</textarea>
+        </div>
+        
+        <div class="input-group">
+            <label>কার্ডের মেসেজ (শেষ ছবিতে):</label>
+            <input type="text" id="inMsgShort" value="Miss you more than words can say.">
+        </div>
+        
+        <div class="input-group" style="background: rgba(14, 165, 233, 0.1); padding: 15px; border-radius: 12px; border: 1px solid var(--cyan-glow); margin-bottom: 15px;">
+            <label style="color:#fff;">🔒 আল্টিমেট সিক্রেট নোট (মুছে যাওয়ার আগে):</label>
+            <textarea id="inMsgSecret" rows="3">অনেক তো হলো, এবার অন্তত নিজে থেকে একটা মেসেজ দিন! বড্ড মিস করছি মানুষটাকে।</textarea>
+        </div>
+
+        <div class="input-group" style="border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px;">
+            <label style="color:#38bdf8;">🎵 স্নিগ্ধ মিউজিক লিংক (MP3 URL):</label>
+            <input type="text" id="inMusic" placeholder="Enter soothing MP3 link (Optional)">
+        </div>
+
+        <button class="btn-premium" onclick="generateLink()">Create The Experience ✨</button>
+        
+        <div class="res-box" id="resBox">
+            <input type="text" id="outLink" readonly style="margin-bottom:10px; text-align:center; border-color:var(--cyan-glow);">
+            <div style="display:flex; gap:10px;">
+                <button class="btn-premium" style="margin:0; padding:12px; flex:1;" onclick="copyLink()">Copy Link</button>
+                <button class="btn-premium" style="margin:0; padding:12px; flex:1; background:transparent; border:1px solid var(--cyan-glow); color:var(--cyan-glow);" onclick="window.location.href=document.getElementById('outLink').value">Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="experience">
+        <audio id="bgAudio" loop preload="auto"></audio>
+
+        <div class="layer active" id="layer1">
+            <div class="moon-orb" onclick="enterExperience()"></div>
+            <h2>আপনাকে কিছু বলার ছিল...</h2>
+            <p style="font-size: 14px; opacity: 0.7;">আলোটিতে একবার ছুঁয়ে দিন</p>
+        </div>
+
+        <div class="layer" id="layer2">
+            <h2 style="font-size: 22px;">অনেকদিন দেখা হয় না...</h2>
+            <div class="fog-container" id="fogWrapper">
+                <div class="fog-images">
+                    <img src="" id="fogImg1">
+                    <img src="" id="fogImg2">
+                </div>
+                <canvas id="fogCanvas"></canvas>
+            </div>
+            <p class="wipe-hint">👆 স্ক্রিনে আঙুল ঘষে কুয়াশা মুছুন</p>
+            <button class="action-btn" id="btnAfterFog" style="display:none; margin-top:10px;" onclick="goLayer(3)">সামনে চলুন ➔</button>
+        </div>
+
+        <div class="layer" id="layer3">
+            <div class="distance-initials">
+                <span id="initS"></span> 
+                <span class="sparkle-icon">✨</span> 
+                <span id="initR"></span>
+            </div>
+            <p style="font-size: 19px; max-width: 300px;">দূরত্ব থাকলেও, আপনি সবসময় চিন্তায় থাকেন।</p>
+            <button class="action-btn" style="margin-top:20px;" onclick="goLayer(4)">পরের পাতা ➔</button>
+        </div>
+
+        <div class="layer" id="layer4">
+            <h2 style="font-size: 22px; line-height: 1.4;">জেনে নিন, কেন আপনাকে এত মিস করি?</h2>
+            <p style="font-size: 14px;">বক্সগুলো ছুঁয়ে দেখুন...</p>
+            
+            <div class="glass-box" id="gb1" onclick="openGlassBox(1)">
+                <div class="box-title">🤍 প্রথম কথা</div>
+                <div class="box-text" id="dispR1"></div>
+            </div>
+            <div class="glass-box" id="gb2" onclick="openGlassBox(2)">
+                <div class="box-title">🌧️ দ্বিতীয় কথা</div>
+                <div class="box-text" id="dispR2"></div>
+            </div>
+            <div class="glass-box" id="gb3" onclick="openGlassBox(3)">
+                <div class="box-title">🌙 তৃতীয় কথা</div>
+                <div class="box-text" id="dispR3"></div>
+            </div>
+            
+            <button class="action-btn" id="btnToChat" style="margin-top:20px; display:none;" onclick="startChatIllusion()">সামনে চলুন ➔</button>
+        </div>
+
+        <div class="layer" id="layer5">
+            <div class="chat-container" id="chatArea">
+                </div>
+            
+            <div class="illusion-text" id="illusionOutput"></div>
+            
+            <button class="action-btn" id="btnToLetter" style="margin-top:40px; display:none;" onclick="startMainLetter()">চিঠিটি পড়ুন ➔</button>
+        </div>
+
+        <div class="layer" id="layer7">
+            <div class="letter-board">
+                <span class="quote-mark">❝</span>
+                <div id="mainTypingOutput"></div>
+            </div>
+            <button class="action-btn" id="btnToDandelion" style="margin-top:30px; display:none;" onclick="goLayer(8)">সামনে চলুন ➔</button>
+        </div>
+
+        <div class="layer" id="layer8">
+            <h2 style="font-size: 24px;">আমার একটাই চাওয়া...</h2>
+            <p>আপনি সবসময় ভালো থাকুন, শান্তিতে থাকুন।</p>
+            <div class="dandelion" id="magicDand" onclick="blowDandelion()">🌬️ 🌼</div>
+            <p id="dandHint" style="font-size: 14px; color: var(--cyan-glow);">ফুলটিতে একবার ছুঁয়ে দিন</p>
+            <button class="action-btn" id="btnToVault" style="margin-top:30px; display:none;" onclick="goLayer(9)">শেষ কথা ➔</button>
+        </div>
+
+        <div class="layer blackout-bg" id="layer9">
+            <div id="vaultLockArea">
+                <div class="vault-lock" id="theLock">🔒</div>
+                <h2 style="font-size: 22px;">একটি গোপন কথা</h2>
+                <p style="color: var(--text-muted); font-size: 14px;">খুলতে লকের ওপর ডাবল ট্যাপ করুন...</p>
+            </div>
+            
+            <div class="secret-note-container" id="secretNoteArea">
+                <canvas id="dustCanvas"></canvas>
+                <div id="ultimateSecretText"></div>
+                <button class="action-btn" id="btnVanish" style="display:none; margin-top:40px; border-color: #475569; color: #94a3b8;" onclick="vanishSecret()">পড়া শেষ? (মুছে ফেলুন)</button>
+            </div>
+        </div>
+
+        <div class="layer" id="layer10">
+            <div class="glass-master-card-container" id="finalCard">
+                <div class="master-card">
+                    <div class="final-avatars">
+                        <img src="" id="cardImg1" crossorigin="anonymous">
+                        <img src="" id="cardImg2" crossorigin="anonymous">
+                    </div>
+                    <h2>To <span id="dispNameCard"></span>,</h2>
+                    <div class="divider"></div>
+                    <p class="card-msg" id="dispMsgShort"></p>
+                    <p class="sender-sign">Yours truly, <br> <span id="dispSenderName"></span></p>
+                </div>
+            </div>
+            <button class="action-btn" style="margin-top: 30px; background: var(--cyan-glow); color: var(--navy-deep); border:none;" onclick="downloadFinalCard()">📥 স্মৃতিটি সংরক্ষণ করুন</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA HANDLING ---
+        let APP_DATA = null;
+
+        function encodeData(obj) { 
+            return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(obj))))); 
+        }
+        function decodeData(str) { 
+            try { return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(str))))); } 
+            catch(e) { return null; } 
+        }
+
+        // Generate Config Link
+        function generateLink() {
+            const d = {
+                sn: document.getElementById('inSender').value, 
+                rn: document.getElementById('inReceiver').value,
+                i1: document.getElementById('inImg1').value || "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400", 
+                i2: document.getElementById('inImg2').value || "https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=400",
+                r1: document.getElementById('inR1').value, 
+                r2: document.getElementById('inR2').value, 
+                r3: document.getElementById('inR3').value,
+                m1: document.getElementById('inMsgMain').value, 
+                m2: document.getElementById('inMsgShort').value, 
+                ms: document.getElementById('inMsgSecret').value, 
+                mu: document.getElementById('inMusic').value
+            };
+
+            if(!d.ms) d.ms = "Please take care."; 
+            document.getElementById('outLink').value = window.location.href.split('?')[0] + "?d=" + encodeData(d);
+            document.getElementById('resBox').style.display = 'block';
+        }
+
+        function copyLink() { 
+            document.getElementById('outLink').select(); 
+            document.execCommand('copy'); 
+            alert('লিংক কপি করা হয়েছে!'); 
+        }
+
+        // Initialize App
+        window.onload = function() {
+            const dataParam = new URLSearchParams(window.location.search).get('d');
+            if(dataParam && (APP_DATA = decodeData(dataParam))) {
+                document.getElementById('dashboard').style.display = 'none';
+                document.getElementById('experience').style.display = 'block';
+                populateData();
+            }
+        };
+
+        function populateData() {
+            // Initials
+            document.getElementById('initS').innerText = APP_DATA.sn.charAt(0).toUpperCase(); 
+            document.getElementById('initR').innerText = APP_DATA.rn.charAt(0).toUpperCase();
+            
+            // Reasons
+            document.getElementById('dispR1').innerText = APP_DATA.r1; 
+            document.getElementById('dispR2').innerText = APP_DATA.r2; 
+            document.getElementById('dispR3').innerText = APP_DATA.r3;
+            
+            // Fog Photos
+            document.getElementById('fogImg1').src = APP_DATA.i1; 
+            document.getElementById('fogImg2').src = APP_DATA.i2;
+            
+            // Card Photos & Texts
+            document.getElementById('cardImg1').src = APP_DATA.i1; 
+            document.getElementById('cardImg2').src = APP_DATA.i2;
+            document.getElementById('dispNameCard').innerText = APP_DATA.rn; 
+            document.getElementById('dispMsgShort').innerText = APP_DATA.m2; 
+            document.getElementById('dispSenderName').innerText = APP_DATA.sn;
+            
+            // Music setup
+            if (APP_DATA.mu) {
+                document.getElementById('bgAudio').src = APP_DATA.mu;
+            }
+        }
+
+        // Navigation Manager
+        function goLayer(n) { 
+            document.querySelectorAll('.layer').forEach(el => el.classList.remove('active')); 
+            const next = document.getElementById('layer' + n);
+            next.classList.add('active'); 
+            
+            // Trigger specific layer setups
+            if(n === 2) setupFogCanvas();
+        }
+
+        // Layer 1: Simple 1-second style tap
+        function enterExperience() {
+            // Play audio on first user interaction
+            const audio = document.getElementById('bgAudio');
+            if (APP_DATA.mu) { audio.volume = 0.4; audio.play().catch(()=>{}); }
+            goLayer(2);
+        }
+
+        // ================= MAGIC 1: THE FOGGY WINDOW (Layer 2) =================
+        let fogClearedPercent = 0;
+        let isWiping = false;
+
+        function setupFogCanvas() {
+            const canvas = document.getElementById('fogCanvas');
+            const wrapper = document.getElementById('fogWrapper');
+            const ctx = canvas.getContext('2d');
+            
+            // Match dimensions
+            canvas.width = wrapper.offsetWidth;
+            canvas.height = wrapper.offsetHeight;
+
+            // Draw Fog (Semi-transparent icy blue/white overlay)
+            ctx.fillStyle = "rgba(226, 232, 240, 0.95)"; // Fog color
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw some realistic "condensation" dots
+            ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
+            for(let i=0; i<100; i++) {
+                ctx.beginPath();
+                ctx.arc(Math.random()*canvas.width, Math.random()*canvas.height, Math.random()*2+1, 0, Math.PI*2);
+                ctx.fill();
+            }
+
+            // Setup wipe (eraser) mechanism
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.lineWidth = 45; // Size of the finger wiping
+
+            function getMousePos(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            function startWipe(e) {
+                isWiping = true;
+                const pos = getMousePos(e);
+                wipe(pos.x, pos.y);
+                e.preventDefault(); // Stop scrolling on mobile
+            }
+
+            function moveWipe(e) {
+                if(!isWiping) return;
+                e.preventDefault();
+                const pos = getMousePos(e);
+                wipe(pos.x, pos.y);
+            }
+
+            function endWipe() {
+                isWiping = false;
+                checkClearance();
+            }
+
+            function wipe(x, y) {
+                // Use destination-out to erase the fog layer
+                ctx.globalCompositeOperation = "destination-out";
+                ctx.beginPath();
+                ctx.arc(x, y, 25, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // A rough estimation of clearance by picking random pixels
+            function checkClearance() {
+                let cleared = 0;
+                let totalSamples = 100;
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                
+                for(let i=0; i<totalSamples; i++) {
+                    let rx = Math.floor(Math.random() * canvas.width);
+                    let ry = Math.floor(Math.random() * canvas.height);
+                    let alpha = data[((ry * canvas.width + rx) * 4) + 3];
+                    if(alpha < 50) cleared++; // Pixel is almost transparent
+                }
+                
+                // If roughly 40% cleared, auto fade the rest
+                if(cleared > 40) {
+                    canvas.style.transition = "opacity 1.5s ease";
+                    canvas.style.opacity = "0";
+                    setTimeout(() => {
+                        canvas.style.display = "none";
+                        document.querySelector('.wipe-hint').innerText = "স্মৃতিগুলো সুন্দর, তাই না?";
+                        document.getElementById('btnAfterFog').style.display = "inline-block";
+                    }, 1500);
+                    // Remove listeners
+                    canvas.removeEventListener('mousedown', startWipe);
+                    canvas.removeEventListener('touchstart', startWipe);
+                }
+            }
+
+            // Attach Listeners
+            canvas.addEventListener('mousedown', startWipe);
+            canvas.addEventListener('mousemove', moveWipe);
+            canvas.addEventListener('mouseup', endWipe);
+            canvas.addEventListener('mouseleave', endWipe);
+
+            canvas.addEventListener('touchstart', startWipe, {passive: false});
+            canvas.addEventListener('touchmove', moveWipe, {passive: false});
+            canvas.addEventListener('touchend', endWipe);
+        }
+
+        // Layer 4: Glass Boxes
+        let boxesRevealed = 0;
+        function openGlassBox(n) {
+            const box = document.getElementById('gb' + n);
+            if (!box.classList.contains('revealed')) { 
+                box.classList.add('revealed'); 
+                boxesRevealed++; 
+                if (boxesRevealed === 3) {
+                    setTimeout(() => {
+                        document.getElementById('btnToChat').style.display = 'inline-block';
+                    }, 800);
+                }
+            }
+        }
+
+        // ================= MAGIC 2: THE UNSENT TEXT (Layers 5 & 6) =================
+        function startChatIllusion() {
+            goLayer(5);
+            const chatArea = document.getElementById('chatArea');
+            chatArea.innerHTML = ""; // reset
+            
+            // Step 1: Pop up empty, hesitant thoughts
+            const msgs = ["কেমন আছেন?", "আজ খুব মনে পড়ছিল...", "আপনার কথা ভাবছিলাম..."];
+            
+            let delay = 1000;
+            msgs.forEach((msg, idx) => {
+                setTimeout(() => {
+                    let b = document.createElement('div');
+                    b.className = 'chat-bubble sent';
+                    b.innerText = msg;
+                    chatArea.appendChild(b);
+                    // Trigger reflow for animation
+                    void b.offsetWidth;
+                    b.classList.add('show');
+                }, delay);
+                delay += 1500; // wait before next bubble
+            });
+
+            // Step 2: Show typing illusion
+            setTimeout(() => {
+                // Remove previous bubbles to focus on the illusion
+                chatArea.style.transition = "opacity 1s";
+                chatArea.style.opacity = "0";
+                
+                setTimeout(() => {
+                    chatArea.style.display = "none";
+                    triggerTypingIllusion();
+                }, 1000);
+            }, delay + 1000);
+        }
+
+        function triggerTypingIllusion() {
+            const output = document.getElementById('illusionOutput');
+            const illusionStr = "জানি বলা হবে না, তবুও দিনে কতবার যে আপনাকে মেসেজ লিখে মুছে ফেলি...";
+            
+            // First type something generic
+            output.innerHTML = "<em>Sakif is typing...</em>";
+            
+            setTimeout(() => {
+                output.innerHTML = ""; // Clear
+                let idx = 0;
+                let typingInt = setInterval(() => {
+                    if(idx < illusionStr.length) {
+                        output.innerHTML += illusionStr.charAt(idx);
+                        idx++;
+                    } else {
+                        clearInterval(typingInt);
+                        setTimeout(() => {
+                            document.getElementById('btnToLetter').style.display = "inline-block";
+                        }, 1000);
+                    }
+                }, 50); // Speed of typing
+            }, 1500);
+        }
+
+        // Layer 7: Moonlight Letter
+        let letterIdx = 0;
+        function startMainLetter() {
+            goLayer(7);
+            document.getElementById('mainTypingOutput').innerHTML = "";
+            letterIdx = 0;
+            typeMainLetter();
+        }
+        
+        function typeMainLetter() {
+            if (letterIdx < APP_DATA.m1.length) {
+                document.getElementById('mainTypingOutput').innerHTML += APP_DATA.m1.charAt(letterIdx);
+                letterIdx++;
+                setTimeout(typeMainLetter, 40);
+            } else {
+                setTimeout(() => {
+                    document.getElementById('btnToDandelion').style.display = 'inline-block';
+                }, 800);
+            }
+        }
+
+        // Layer 8: Dandelion Wish
+        let blown = false;
+        function blowDandelion() {
+            if(blown) return;
+            blown = true;
+            document.getElementById('magicDand').innerText = "🌾"; // Stalk
+            document.getElementById('dandHint').innerText = "Wish granted ✨";
+            
+            // Spawn flying seeds
+            for(let i=0; i<40; i++) {
+                let seed = document.createElement('div');
+                seed.className = 'dand-seed';
+                seed.innerText = '✱'; // Seed character
+                
+                // Random directions (mainly up and right)
+                let dirX = Math.random() * 2 - 0.5; // -0.5 to 1.5
+                let dirY = Math.random() * 1.5 + 0.5; // 0.5 to 2.0
+                
+                seed.style.setProperty('--dirX', dirX);
+                seed.style.setProperty('--dirY', dirY);
+                seed.style.left = "50%";
+                seed.style.top = "40%";
+                seed.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                
+                document.body.appendChild(seed);
+            }
+            
+            setTimeout(() => {
+                document.getElementById('btnToVault').style.display = 'inline-block';
+            }, 2500);
+        }
+
+        // ================= MAGIC 3: THE SECRET VAULT & DUST EXIT =================
+        function goClimax() {
+            // Lower music
+            const audio = document.getElementById('bgAudio');
+            if(audio.src) audio.volume = 0.15; 
+            goLayer(9);
+        }
+
+        // Double Tap Logic
+        let vaultTap = 0;
+        const vaultLock = document.getElementById('theLock');
+        
+        const detectVaultTap = (e) => {
+            let now = new Date().getTime();
+            let timesince = now - vaultTap;
+            if((timesince < 350) && (timesince > 0)){ 
+                e.preventDefault(); 
+                crackVault(); 
+            } 
+            vaultTap = now;
+        }
+        
+        vaultLock.addEventListener('click', detectVaultTap);
+        vaultLock.addEventListener('touchend', detectVaultTap);
+
+        function crackVault() {
+            vaultLock.classList.add('cracked'); 
+            
+            setTimeout(() => {
+                document.getElementById('vaultLockArea').style.display = 'none';
+                document.getElementById('secretNoteArea').style.display = 'block';
+                
+                const secretText = document.getElementById('ultimateSecretText');
+                secretText.innerHTML = APP_DATA.ms; 
+                secretText.classList.add('visible'); 
+                
+                setTimeout(() => { 
+                    document.getElementById('btnVanish').style.display = 'inline-block'; 
+                }, 2000);
+            }, 600);
+        }
+
+        function vanishSecret() {
+            // Fade music heavily
+            const audio = document.getElementById('bgAudio');
+            if(audio.src) audio.volume = 0.05;
+
+            const textEl = document.getElementById('ultimateSecretText');
+            textEl.style.display = 'none'; 
+            document.getElementById('btnVanish').style.display = 'none';
+
+            const canvas = document.getElementById('dustCanvas');
+            const cont = document.getElementById('secretNoteArea');
+            
+            canvas.width = cont.offsetWidth;
+            canvas.height = cont.offsetHeight;
+            canvas.style.display = 'block'; 
+
+            const ctx = canvas.getContext('2d');
+            
+            ctx.font = 'italic bold 20px "Hind Siliguri", sans-serif';
+            ctx.fillStyle = 'white';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = '#38bdf8'; 
+            ctx.shadowBlur = 10;
+            
+            // Helper to wrap text
+            const words = APP_DATA.ms.split(' ');
+            let line = '', lines = [];
+            for (let n = 0; n < words.length; n++) {
+                let testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > (canvas.width - 40) && n > 0) { 
+                    lines.push(line); line = words[n] + ' '; 
+                } else { line = testLine; }
+            }
+            lines.push(line);
+            
+            let startY = (canvas.height / 2) - (lines.length / 2 * 30);
+            for(let i=0; i<lines.length; i++){ 
+                ctx.fillText(lines[i], canvas.width/2, startY + (i*30)); 
+            }
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imgData.data;
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
+
+            let particles = [];
+            // Create dust particles
+            for (let y = 0; y < canvas.height; y += 2) { 
+                for (let x = 0; x < canvas.width; x += 2) {
+                    const idx = (y * canvas.width + x) * 4;
+                    if (pixels[idx + 3] > 128) { 
+                        particles.push({ 
+                            x: x, y: y, 
+                            vx: (Math.random() - 0.5) * 5, 
+                            vy: (Math.random() - 1) * 4 - 1, 
+                            life: Math.random() * 60 + 40 
+                        });
+                    }
+                }
+            }
+
+            function animateDust() {
+                if (particles.length === 0) {
+                    canvas.style.display = 'none';
+                    // Trigger final layer automatically after vanish
+                    setTimeout(showFinalCard, 500);
+                    return;
+                }
+                
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.8)'; // Silver dust
+
+                for (let i = 0; i < particles.length; i++) {
+                    let p = particles[i];
+                    p.x += p.vx; p.y += p.vy;
+                    p.vy += 0.03; // Light gravity
+                    p.life--;
+                    
+                    if (p.life > 0) ctx.fillRect(p.x, p.y, 2, 2); 
+                    else { particles.splice(i, 1); i--; } 
+                }
+                requestAnimationFrame(animateDust);
+            }
+            animateDust();
+        }
+
+        // Layer 10: Final Crystal Card
+        function showFinalCard() {
+            const audio = document.getElementById('bgAudio');
+            if(audio.src) {
+                audio.volume = 0.3; // Bring back up slightly
+                setTimeout(()=>{
+                    let fadeOut = setInterval(()=>{
+                        if(audio.volume > 0.01){ audio.volume -= 0.01; } 
+                        else { audio.pause(); clearInterval(fadeOut); }
+                    }, 150);
+                }, 3000); // Fade out completely after 3 seconds
+            }
+            goLayer(10);
+        }
+
+        function downloadFinalCard() {
+            const card = document.getElementById('finalCard');
+            html2canvas(card, { 
+                scale: 3, 
+                useCORS: true, 
+                backgroundColor: '#0f172a' 
+            }).then(canvas => {
+                let link = document.createElement('a'); 
+                link.download = 'Echoes-of-Midnight.png'; 
+                link.href = canvas.toDataURL('image/png'); 
+                link.click();
+            }).catch(() => { 
+                alert("দুঃখিত, ছবির লিংকের কারণে সেভ করা যাচ্ছে না। দয়া করে স্ক্রিনশট নিন।"); 
+            });
+        }
+    </script>
+</body>
+</html>
